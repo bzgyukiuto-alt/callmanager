@@ -1,0 +1,35 @@
+{
+  "name": "callmanager",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.89.0",
+    "@supabase/ssr": "^0.10.2",
+    "@supabase/supabase-js": "^2.49.4",
+    "autoprefixer": "^10.4.27",
+    "chart.js": "^4.5.1",
+    "docx": "^9.6.1",
+    "lucide-react": "^1.8.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^19.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^15.3.0",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5"
+  }
+}
