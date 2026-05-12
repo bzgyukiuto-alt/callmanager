@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Apple color tokens ── */
+    --background:           220 14% 96%;    /* #F2F2F7 */
+    --foreground:           240 6% 10%;     /* #1C1C1E */
+
+    --card:                 0 0% 100%;
+    --card-foreground:      240 6% 10%;
+
+    --primary:              211 100% 50%;   /* #007AFF */
+    --primary-foreground:   0 0% 100%;
+
+    --secondary:            240 5% 93%;     /* #EBEBED */
+    --secondary-foreground: 240 6% 10%;
+
+    --muted:                240 5% 94%;
+    --muted-foreground:     240 3% 52%;     /* #86868B */
+
+    --accent:               211 100% 96%;
+    --accent-foreground:    211 100% 40%;
+
+    --destructive:          3 100% 59%;     /* #FF3B30 */
+
+    --border:               240 6% 88%;
+    --input:                240 5% 94%;
+    --ring:                 211 100% 50%;
+    --radius:               0.875rem;
+
+    /* ── Status ── */
+    --status-active:        35 100% 50%;
+    --status-waiting:       199 65% 53%;
+    --status-done:          142 71% 45%;
+
+    /* ── Sidebar ── */
+    --sidebar-bg:           220 20% 98%;
+    --sidebar-width:        220px;
+  }
+
+  .dark {
+    --background:           240 6% 11%;     /* #1C1C1E */
+    --foreground:           0 0% 95%;       /* #F2F2F2 */
+
+    --card:                 240 4% 16%;     /* #282829 */
+    --card-foreground:      0 0% 95%;
+
+    --primary:              211 100% 50%;
+    --primary-foreground:   0 0% 100%;
+
+    --secondary:            240 4% 20%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted:                240 4% 20%;
+    --muted-foreground:     240 3% 60%;
+
+    --accent:               211 80% 20%;
+    --accent-foreground:    211 100% 70%;
+
+    --destructive:          3 100% 59%;
+
+    --border:               240 4% 24%;
+    --input:                240 4% 20%;
+    --ring:                 211 100% 50%;
+
+    --status-active:        35 100% 50%;
+    --status-waiting:       199 65% 53%;
+    --status-done:          142 71% 45%;
+
+    --sidebar-bg:           240 6% 13%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+                 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Apple thin scrollbar ── */
+  ::-webkit-scrollbar          { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track    { background: transparent; }
+  ::-webkit-scrollbar-thumb    { background: hsl(240 4% 80%); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(240 4% 62%); }
+}
+
+/* ── Apple glass utility ── */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .glass-dark {
+    background: rgba(28, 28, 30, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .sidebar-glass {
+    background: rgba(246, 246, 248, 0.88);
+    backdrop-filter: saturate(200%) blur(24px);
+    -webkit-backdrop-filter: saturate(200%) blur(24px);
+  }
+
+  .dark .glass {
+    background: rgba(28, 28, 30, 0.80);
+  }
+
+  .dark .glass-dark {
+    background: rgba(28, 28, 30, 0.90);
+  }
+
+  .dark .sidebar-glass {
+    background: rgba(22, 22, 24, 0.92);
+  }
+
+  .text-balance { text-wrap: balance; }
+}
+
+/* ── Animations ── */
+@keyframes apple-slide-up {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+@keyframes apple-slide-right {
+  from { opacity: 0; transform: translateX(8px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0)   scale(1); }
+}
+
+@keyframes apple-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes apple-scale-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-in {
+  animation: apple-slide-right 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-up {
+  animation: apple-slide-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: apple-scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: apple-fade-in 0.18s ease forwards;
+}
+
+/* ── Input focus ring ── */
+.apple-input {
+  @apply h-10 w-full rounded-xl border border-border bg-secondary/60 px-3.5 text-[15px]
+    text-foreground placeholder:text-muted-foreground/60
+    transition-all duration-150 outline-none
+    focus:border-primary/40 focus:bg-white focus:ring-3 focus:ring-primary/15
+    disabled:opacity-40;
+}
+
+/* ── Page section title ── */
+.section-title {
+  @apply text-[11px] font-semibold uppercase tracking-widest text-muted-foreground;
+}
